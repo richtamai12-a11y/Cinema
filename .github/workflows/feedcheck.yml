@@ -1,0 +1,28 @@
+name: verifica-feed
+on:
+  push:
+    branches: [verifica-feed]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Feed attuali con titoli
+        env: { TITLES: '1' }
+        run: node tools/feedcheck.mjs https://www.cinefilos.it/feed https://www.rollingstone.it/cinema-tv/feed/ https://movieplayer.it/feed/
+      - name: Candidati
+        run: >
+          node tools/feedcheck.mjs
+          https://www.comingsoon.it/feed/ https://www.comingsoon.it/rss/news.xml https://www.comingsoon.it/cinema/news/rss/
+          https://www.mymovies.it/rss/news.xml https://rss.mymovies.it/mymovies/news
+          https://www.badtaste.it/feed/ https://www.badtaste.it/cinema/feed/
+          https://www.cinematographe.it/feed/ https://www.cinematographe.it/news/cinema-news/feed/
+          https://www.sentieriselvaggi.it/feed/ https://hotcorn.com/it/feed/ https://www.cineblog.it/feed
+          https://www.ciakmagazine.it/feed/ https://www.ilcineocchio.it/feed/ https://www.taxidrivers.it/feed
+          https://www.cinematografo.it/feed/ https://www.filmpost.it/feed/ https://www.screenweek.it/feed
+          https://www.nonsolocinema.com/feed https://cinema.everyeye.it/rss/news.xml
+          https://movieplayer.it/film/feed/ https://movieplayer.it/feed/film/ https://www.rollingstone.it/cinema-tv/cinema/feed/
+          https://www.cinefilos.it/category/film/feed https://www.cinefilos.it/category/news-cinema/feed
+          https://www.lascimmiapensa.com/feed/ https://www.nospoiler.it/feed/ https://www.cinematik.it/feed/
