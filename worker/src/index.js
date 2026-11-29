@@ -234,7 +234,7 @@ async function getNews() {
       cf: { cacheTtl: 600 },
     });
     if (!r.ok) throw new Error(`${f.name}: ${r.status}`);
-    return parseFeed(await r.text(), f);
+    return parseFeed(await r.text(), f).filter((i) => !isTvNews(i));
   }));
   const items = [];
   const failed = [];
@@ -249,6 +249,22 @@ async function getNews() {
     failed,
     items: items.slice(0, 80),
   };
+}
+
+// Notizie di TV, reality, soap e musica da togliere: l'app parla solo di cinema.
+const TV_WORDS = [
+  'ballando con le stelle', 'grande fratello', 'gf vip', 'gf', 'x factor', 'uomini e donne', 'la promessa', 'il paradiso delle signore',
+  'un posto al sole', 'temptation island', 'isola dei famosi', 'amici di maria', 'amici 2', 'sanremo', 'the voice',
+  'masterchef', 'affari tuoi', 'ok, il prezzo è giusto', 'il prezzo è giusto', 'la ruota della fortuna', 'reazione a catena', 'tale e quale',
+  'domenica in', 'verissimo', 'striscia la notizia', 'le iene', 'porta a porta', 'chi l\'ha visto', 'pomeriggio 5',
+  'la vita in diretta', 'mattino cinque', 'terra amara', 'endless love', 'la notte nel cuore', 'segreti di famiglia',
+  'anticipazioni', 'puntata', 'stasera in tv', 'stasera su rai', 'stasera su canale 5', 'stasera su italia 1', 'stasera su la7',
+  'palinsesto', 'ascolti tv', 'wwe', 'reality', 'televoto', 'concorrente', 'gieffino', 'tronista', 'serale di amici',
+  'nuovo singolo', 'tracklist', 'in concerto', 'tour 2026', 'tour 2027', 'disco', 
+];
+const TV_RE = new RegExp(`(?<!\\p{L})(?:${TV_WORDS.map((w) => w.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?!\\p{L})`, 'iu');
+export function isTvNews(item) {
+  return TV_RE.test(String(item.title || ''));
 }
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', hellip: '…', laquo: '«', raquo: '»', rsquo: '’', lsquo: '‘', rdquo: '”', ldquo: '“', ndash: '–', mdash: '—', egrave: 'è', eacute: 'é', agrave: 'à', ograve: 'ò', ugrave: 'ù', igrave: 'ì', Egrave: 'È' };
