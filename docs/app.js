@@ -683,7 +683,7 @@ async function pageInfo(el) {
       <img class="tmdb-logo" src="https://www.themoviedb.org/assets/2/v4/logos/v2/blue_short-8e7b30f73a4020692ccca9c88bafe5dcb6f8a62a4c6bc55cd9ba82bb2cd95f6c.svg" alt="The Movie Database (TMDB)" onerror="this.remove()">
       <p class="small muted" style="line-height:1.5">Dati e immagini dei film forniti da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questa app usa l’API di TMDB ma non è approvata né certificata da TMDB.</p>
       <p class="small muted" style="line-height:1.5">Disponibilità in streaming fornita da <a href="https://www.justwatch.com/it" target="_blank" rel="noopener">JustWatch</a>.</p>
-      <p class="small muted" style="line-height:1.5">Notizie da Cinefilos, Rolling Stone Italia e Movieplayer: ogni notizia apre il sito originale.</p>
+      <p class="small muted" style="line-height:1.5">Notizie da Cinefilos, Rolling Stone Italia, Sentieri Selvaggi, Il Cineocchio, Cineblog, ScreenWeek, Hot Corn e Nonsolocinema: ogni notizia apre il sito originale.</p>
     </section>
     <p class="tiny">App personale, non pubblicata. Versione 1.0</p>
   </div>`;
